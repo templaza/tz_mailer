@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="filter">
+        <field name="search" type="text" inputmode="search" label="JSEARCH_FILTER" hint="JSEARCH_FILTER" />
+        <field name="status" type="list" onchange="this.form.submit();" label="JSTATUS">
+            <option value="">COM_TZ_MAILER_SELECT_STATUS</option>
+            <option value="0">COM_TZ_MAILER_QUEUE_STATUS_PENDING</option>
+            <option value="1">COM_TZ_MAILER_QUEUE_STATUS_SENT</option>
+            <option value="2">COM_TZ_MAILER_QUEUE_STATUS_FAILED</option>
+        </field>
+        <field name="campaign_id" type="sql" key_field="value" value_field="text" onchange="this.form.submit();"
+               query="SELECT id AS value, title AS text FROM #__tz_mailer_campaigns ORDER BY id DESC"
+               label="COM_TZ_MAILER_FIELD_CAMPAIGN">
+            <option value="">COM_TZ_MAILER_SELECT_CAMPAIGN</option>
+        </field>
+    </fields>
+    <fields name="list">
+        <field name="fullordering" type="list" default="a.id DESC" onchange="this.form.submit();" label="JGLOBAL_SORT_BY">
+            <option value="">JGLOBAL_SORT_BY</option>
+            <option value="a.id ASC">JGRID_HEADING_ID_ASC</option>
+            <option value="a.id DESC">JGRID_HEADING_ID_DESC</option>
+            <option value="a.sent_at DESC">COM_TZ_MAILER_SORT_SENT_DESC</option>
+        </field>
+        <field name="limit" type="limitbox" default="50" onchange="this.form.submit();" label="JGLOBAL_LIST_LIMIT" />
+    </fields>
+</form>

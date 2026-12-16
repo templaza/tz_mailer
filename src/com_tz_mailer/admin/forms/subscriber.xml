@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fieldset name="details">
+        <field name="id" type="hidden" default="0" />
+        <field name="email" type="email" required="true" validate="email" maxlength="190"
+               label="JGLOBAL_EMAIL" />
+        <field name="name" type="text" maxlength="255" label="COM_TZ_MAILER_FIELD_NAME" />
+        <field name="state" type="list" default="1" filter="integer" validate="options" label="JSTATUS">
+            <option value="1">COM_TZ_MAILER_SUBSCRIBER_STATE_ACTIVE</option>
+            <option value="0">COM_TZ_MAILER_SUBSCRIBER_STATE_PENDING</option>
+            <option value="-1">COM_TZ_MAILER_SUBSCRIBER_STATE_UNSUBSCRIBED</option>
+        </field>
+        <field name="checked_out" type="hidden" filter="unset" />
+        <field name="checked_out_time" type="hidden" filter="unset" />
+    </fieldset>
+</form>

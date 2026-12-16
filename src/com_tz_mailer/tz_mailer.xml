@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>com_tz_mailer</name>
+    <author>TemPlaza</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>Copyright (C) 2026 TemPlaza. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorUrl>https://www.templaza.com</authorUrl>
+    <version>1.0.0</version>
+    <description>COM_TZ_MAILER_XML_DESCRIPTION</description>
+    <namespace path="src">Templaza\Component\TzMailer</namespace>
+    <scriptfile>script.php</scriptfile>
+
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
+        </schemas>
+    </update>
+
+    <files folder="site">
+        <folder>src</folder>
+    </files>
+    <languages folder="site/language">
+        <language tag="en-GB">en-GB/com_tz_mailer.ini</language>
+        <language tag="vi-VN">vi-VN/com_tz_mailer.ini</language>
+    </languages>
+
+    <media destination="com_tz_mailer" folder="media">
+        <folder>js</folder>
+    </media>
+
+    <administration>
+        <menu img="class:envelope">COM_TZ_MAILER</menu>
+        <submenu>
+            <menu link="option=com_tz_mailer&amp;view=dashboard">COM_TZ_MAILER_SUBMENU_DASHBOARD</menu>
+            <menu link="option=com_tz_mailer&amp;view=campaigns">COM_TZ_MAILER_SUBMENU_CAMPAIGNS</menu>
+            <menu link="option=com_tz_mailer&amp;view=templates">COM_TZ_MAILER_SUBMENU_TEMPLATES</menu>
+            <menu link="option=com_tz_mailer&amp;view=subscribers">COM_TZ_MAILER_SUBMENU_SUBSCRIBERS</menu>
+            <menu link="option=com_tz_mailer&amp;view=queue">COM_TZ_MAILER_SUBMENU_QUEUE</menu>
+        </submenu>
+        <files folder="admin">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <folder>forms</folder>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+        <languages folder="admin/language">
+            <language tag="en-GB">en-GB/com_tz_mailer.ini</language>
+            <language tag="en-GB">en-GB/com_tz_mailer.sys.ini</language>
+            <language tag="vi-VN">vi-VN/com_tz_mailer.ini</language>
+            <language tag="vi-VN">vi-VN/com_tz_mailer.sys.ini</language>
+        </languages>
+    </administration>
+</extension>
