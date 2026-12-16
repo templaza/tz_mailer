@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="console" method="upgrade">
+    <name>plg_console_tzmailer</name>
+    <author>TemPlaza</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>Copyright (C) 2026 TemPlaza. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorUrl>https://www.templaza.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_CONSOLE_TZMAILER_XML_DESCRIPTION</description>
+    <namespace path="src">Templaza\Plugin\Console\TzMailer</namespace>
+    <files>
+        <folder plugin="tzmailer">services</folder>
+        <folder>src</folder>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/plg_console_tzmailer.ini</language>
+        <language tag="en-GB">en-GB/plg_console_tzmailer.sys.ini</language>
+    </languages>
+</extension>

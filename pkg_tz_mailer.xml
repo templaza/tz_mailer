@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" method="upgrade">
+    <name>TZ Mailer Package</name>
+    <packagename>tz_mailer</packagename>
+    <author>TemPlaza</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>Copyright (C) 2026 TemPlaza. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorUrl>https://www.templaza.com</authorUrl>
+    <packager>TemPlaza</packager>
+    <packagerurl>https://www.templaza.com</packagerurl>
+    <version>1.0.0</version>
+    <description>TZ Mailer: newsletter component, subscription module and CLI command for Joomla 5 and 6.</description>
+    <blockChildUninstall>true</blockChildUninstall>
+    <scriptfile>pkg_script.php</scriptfile>
+    <files folder="packages">
+        <file type="component" id="com_tz_mailer">com_tz_mailer.zip</file>
+        <file type="module" id="mod_tz_mailer_subscribe" client="site">mod_tz_mailer_subscribe.zip</file>
+        <file type="plugin" id="tzmailer" group="console">plg_console_tzmailer.zip</file>
+    </files>
+</extension>
