@@ -38,13 +38,13 @@
             <option value="anthropic">COM_TZ_MAILER_CONFIG_AI_PROVIDER_ANTHROPIC</option>
             <option value="openai">COM_TZ_MAILER_CONFIG_AI_PROVIDER_OPENAI</option>
         </field>
-        <field name="anthropic_api_key" type="password" default="" autocomplete="off"
+        <field name="anthropic_api_key" type="password" default="" autocomplete="off" maxlength="1024"
                label="COM_TZ_MAILER_CONFIG_ANTHROPIC_KEY" description="COM_TZ_MAILER_CONFIG_ANTHROPIC_KEY_DESC"
                showon="ai_provider:anthropic" />
         <field name="anthropic_model" type="text" default="claude-opus-5-5"
                label="COM_TZ_MAILER_CONFIG_MODEL" description="COM_TZ_MAILER_CONFIG_ANTHROPIC_MODEL_DESC"
                showon="ai_provider:anthropic" />
-        <field name="openai_api_key" type="password" default="" autocomplete="off"
+        <field name="openai_api_key" type="password" default="" autocomplete="off" maxlength="1024"
                label="COM_TZ_MAILER_CONFIG_OPENAI_KEY" description="COM_TZ_MAILER_CONFIG_OPENAI_KEY_DESC"
                showon="ai_provider:openai" />
         <field name="openai_model" type="text" default="gpt-5"
