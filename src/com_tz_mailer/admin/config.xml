@@ -47,7 +47,7 @@
         <field name="openai_api_key" type="password" default="" autocomplete="off" maxlength="1024"
                label="COM_TZ_MAILER_CONFIG_OPENAI_KEY" description="COM_TZ_MAILER_CONFIG_OPENAI_KEY_DESC"
                showon="ai_provider:openai" />
-        <field name="openai_model" type="text" default="gpt-5"
+        <field name="openai_model" type="text" default="gpt-6.2-sol"
                label="COM_TZ_MAILER_CONFIG_MODEL" description="COM_TZ_MAILER_CONFIG_OPENAI_MODEL_DESC"
                showon="ai_provider:openai" />
         <field name="openai_base_url" type="url" default="https://api.openai.com/v1" filter="url"
