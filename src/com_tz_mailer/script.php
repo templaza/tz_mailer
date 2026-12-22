@@ -18,6 +18,20 @@ use Joomla\Registry\Registry;
  */
 class Com_Tz_MailerInstallerScript
 {
+    /**
+     * OpenAI models that have been shut down, mapped to the replacement OpenAI recommends.
+     * See https://developers.openai.com/api/docs/deprecations
+     */
+    private const RETIRED_OPENAI_MODELS = [
+        'gpt-5'                 => 'gpt-6.2-sol',
+        'gpt-5-2025-08-07'      => 'gpt-6.2-sol',
+        'gpt-5-mini'            => 'gpt-6.1-terra',
+        'gpt-5-mini-2025-08-07' => 'gpt-6.1-terra',
+        'gpt-5-nano'            => 'gpt-6-luna',
+        'gpt-5-nano-2025-08-07' => 'gpt-6-luna',
+        'gpt-5-chat-latest'     => 'gpt-5.6-sol',
+    ];
+
     private string $minimumJoomla = '5.0.0';
 
     private string $minimumPhp = '8.1.0';
@@ -57,9 +71,22 @@ class Com_Tz_MailerInstallerScript
             return;
         }
 
-        $params = new Registry($row->params ?: '{}');
+        $params  = new Registry($row->params ?: '{}');
+        $changed = false;
+
+        // Move sites off OpenAI models that have been shut down, so AI writing keeps working after an update.
+        $openAiModel = trim((string) $params->get('openai_model', ''));
+
+        if (isset(self::RETIRED_OPENAI_MODELS[$openAiModel])) {
+            $params->set('openai_model', self::RETIRED_OPENAI_MODELS[$openAiModel]);
+            $changed = true;
+        }
 
         if ((string) $params->get('cron_key', '') !== '') {
+            if ($changed) {
+                $this->saveParams($db, (int) $row->extension_id, $params);
+            }
+
             return;
         }
 
@@ -71,7 +98,7 @@ class Com_Tz_MailerInstallerScript
             'double_optin'    => 1,
             'ai_provider'     => 'anthropic',
             'anthropic_model' => 'claude-opus-5-5',
-            'openai_model'    => 'gpt-5',
+            'openai_model'    => 'gpt-6.2-sol',
             'openai_base_url' => 'https://api.openai.com/v1',
             'ai_timeout'      => 180,
         ];
@@ -84,10 +111,15 @@ class Com_Tz_MailerInstallerScript
 
         $params->set('cron_key', bin2hex(random_bytes(24)));
 
+        $this->saveParams($db, (int) $row->extension_id, $params);
+    }
+
+    private function saveParams(DatabaseInterface $db, int $extensionId, Registry $params): void
+    {
         $update = $db->getQuery(true)
             ->update($db->quoteName('#__extensions'))
             ->set($db->quoteName('params') . ' = ' . $db->quote($params->toString()))
-            ->where($db->quoteName('extension_id') . ' = ' . (int) $row->extension_id);
+            ->where($db->quoteName('extension_id') . ' = ' . $extensionId);
         $db->setQuery($update)->execute();
     }
 }

@@ -59,7 +59,7 @@ final class AiHelper
                 break;
 
             case 'openai':
-                $model  = trim((string) $params->get('openai_model', 'gpt-5')) ?: 'gpt-5';
+                $model  = trim((string) $params->get('openai_model', 'gpt-6.2-sol')) ?: 'gpt-6.2-sol';
                 $result = self::callOpenAi(
                     (string) $params->get('openai_api_key', ''),
                     $model,
