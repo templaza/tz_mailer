@@ -58,6 +58,7 @@ Each run sends up to **Emails per run** messages (default 50). `--limit=N` on th
 ## Development notes
 
 - Source lives in `src/`, one folder per extension; `pkg_tz_mailer.xml` and `pkg_script.php` build the package.
+- Releases: publish a GitHub release with a tag such as `v1.0.1`. The `Build release package` workflow writes that version into every manifest, runs `build.sh` and attaches `pkg_tz_mailer_<version>.zip` to the release.
 - Namespace: `Templaza\Component\TzMailer`, `Templaza\Module\TzMailerSubscribe`, `Templaza\Plugin\Console\TzMailer`.
 - The queue, rendering and sending logic is in `src/com_tz_mailer/admin/src/Helper/MailerHelper.php`; the AI calls are in `AiHelper.php`. They use Joomla's HTTP client rather than a vendor SDK so the extension has no Composer dependencies.
 - Tested by installing the package on Joomla 5.4.12 and 6.2.2 with error reporting set to maximum, then running the whole flow in a browser (subscribe and confirm, AI panel, template, campaign, test email, queue, cron URL, CLI, SMTP failure and retry, pause/resume, unsubscribe, CSV export).
@@ -71,6 +72,7 @@ Each run sends up to **Emails per run** messages (default 50). `--limit=N` on th
 3. Thêm cronjob theo dòng lệnh hiển thị trên trang Tổng quan của component (CLI hoặc URL có mã bảo mật).
 4. Tạo **Mẫu email** (có thể bấm **Viết bằng AI**), tạo **Chiến dịch**, bấm **Gửi thử cho tôi**, rồi bấm **Gửi**. Cronjob sẽ gửi dần theo từng đợt.
 5. Bật module **TZ Mailer - Đăng ký nhận tin** để khách không có tài khoản đăng ký nhận email (có xác nhận qua email và link hủy đăng ký).
+6. Phát hành bản mới: tạo Release trên GitHub với tag dạng `v1.0.1`. Workflow sẽ tự cập nhật version, đóng gói và đính kèm file zip vào release.
 
 ## License
 
