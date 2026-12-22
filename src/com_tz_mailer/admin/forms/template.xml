@@ -8,6 +8,11 @@
                label="COM_TZ_MAILER_FIELD_SUBJECT" description="COM_TZ_MAILER_FIELD_SUBJECT_DESC" />
         <field name="body" type="editor" filter="raw" buttons="true" height="500"
                label="COM_TZ_MAILER_FIELD_BODY" description="COM_TZ_MAILER_FIELD_BODY_DESC" />
+        <field name="editor" type="hidden" default="builder" filter="cmd" />
+        <field name="design" type="hidden" filter="raw" />
+        <field name="builder_html" type="hidden" filter="raw" />
+        <field name="builder_image" type="media" types="images" preview="false" filter="unset"
+               label="COM_TZ_MAILER_BUILDER_IMAGE" />
     </fieldset>
     <fieldset name="publishing">
         <field name="state" type="list" default="1" class="form-select-color-state" validate="options"

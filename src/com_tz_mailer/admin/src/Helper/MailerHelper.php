@@ -403,7 +403,7 @@ final class MailerHelper
     }
 
     /**
-     * Replaces placeholders and makes relative links absolute.
+     * Replaces placeholders and makes relative links and image paths absolute.
      *
      * @param   array<string, string>  $vars
      */
@@ -427,8 +427,19 @@ final class MailerHelper
 
         if ($html) {
             $text = preg_replace_callback(
-                '#\s(src|href)=(["\'])(?!https?:|mailto:|tel:|data:|\#|//|\{)([^"\']+)\2#i',
+                '#\s(src|href|background)=(["\'])(?!https?:|mailto:|tel:|data:|\#|//|\{)([^"\']+)\2#i',
                 static fn (array $m): string => ' ' . $m[1] . '=' . $m[2] . $baseUrl . ltrim($m[3], '/') . $m[2],
+                $text
+            );
+
+            // Background images inside style attributes.
+            $text = preg_replace_callback(
+                '#\sstyle=(["\']).*?\1#is',
+                static fn (array $style): string => preg_replace_callback(
+                    '#url\((["\']?)(?!https?:|data:|\#|//|\{)([^"\')]+)\1\)#i',
+                    static fn (array $m): string => 'url(' . $m[1] . $baseUrl . ltrim($m[2], '/') . $m[1] . ')',
+                    $style[0]
+                ),
                 $text
             );
         }
@@ -477,7 +488,11 @@ final class MailerHelper
         $html = preg_replace('#<(br|/p|/div|/tr|/h[1-6]|/li)[^>]*>#i', "\n", $html);
         $text = html_entity_decode(strip_tags($html), ENT_QUOTES, 'UTF-8');
 
-        return trim(preg_replace("/\n{3,}/", "\n\n", preg_replace('/[ \t]+/', ' ', $text)));
+        // Table layouts leave many lines with nothing but spaces.
+        $text = preg_replace('/\h+/u', ' ', str_replace("\r", '', $text));
+        $text = preg_replace('/ ?\n ?/', "\n", $text);
+
+        return trim(preg_replace("/\n{3,}/", "\n\n", $text));
     }
 
     /**

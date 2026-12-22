@@ -34,11 +34,13 @@ final class AiHelper
     ];
 
     /**
+     * @param   bool  $mjml  Write MJML for the drag and drop builder instead of HTML
+     *
      * @return  array{subject: string, body: string, provider: string, model: string}
      *
      * @throws  \RuntimeException
      */
-    public static function generate(string $brief, string $tone = '', string $language = '', string $currentSubject = '', string $currentBody = ''): array
+    public static function generate(string $brief, string $tone = '', string $language = '', string $currentSubject = '', string $currentBody = '', bool $mjml = false): array
     {
         $params   = MailerHelper::params();
         $provider = (string) $params->get('ai_provider', 'anthropic');
@@ -47,8 +49,8 @@ final class AiHelper
             throw new \RuntimeException(Text::_('COM_TZ_MAILER_AI_ERROR_EMPTY_PROMPT'));
         }
 
-        $system = self::systemPrompt((string) $params->get('ai_instructions', ''));
-        $user   = self::userPrompt($brief, $tone, $language, $currentSubject, $currentBody);
+        $system = self::systemPrompt((string) $params->get('ai_instructions', ''), $mjml);
+        $user   = self::userPrompt($brief, $tone, $language, $currentSubject, $currentBody, $mjml);
 
         @set_time_limit(max(60, (int) $params->get('ai_timeout', 180) + 30));
 
@@ -79,16 +81,22 @@ final class AiHelper
         return $result;
     }
 
-    private static function systemPrompt(string $extra): string
+    private static function systemPrompt(string $extra, bool $mjml): string
     {
         $site = (string) Factory::getApplication()->get('sitename');
+
+        $format = $mjml
+            ? <<<'FORMAT'
+the email body as MJML 4, starting with <mjml><mj-body> and ending with </mj-body></mjml>. Use only mj-section, mj-column, mj-text, mj-image, mj-button, mj-divider, mj-spacer, mj-social and mj-social-element. Always write a closing tag, also for mj-image, mj-divider and mj-spacer. Put headings in their own mj-text (font-size 28px, or 20px for smaller ones, font-weight 700, line-height 1.3); give other text font-size 16px and line-height 1.5, and the footer 13px. Do not set font-family, and set colours only where the administrator asks for them, because the builder applies the template's own style. Do not use mj-head, mj-raw or <script>. Where an image helps, add an mj-image with src="placeholder" and a short alt text; never invent image addresses, but keep the images of an existing draft.
+FORMAT
+            : 'the email body as HTML that renders well in common email clients: inline CSS styles, a single centred column at most 600px wide built with tables, web-safe fonts, no <script>, no external stylesheets, no <html>, <head> or <body> tags.';
 
         $prompt = <<<PROMPT
 You write newsletter emails for the website "{$site}". The site administrator describes the email they want, and you write it.
 
 Return the email as JSON with two fields:
 - "subject": the subject line, plain text, under 90 characters.
-- "body_html": the email body as HTML that renders well in common email clients: inline CSS styles, a single centred column at most 600px wide built with tables, web-safe fonts, no <script>, no external stylesheets, no <html>, <head> or <body> tags.
+- "body_html": {$format}
 
 You may use these placeholders, which are replaced for each recipient when the email is sent: {name} (recipient's name), {email}, {site_name}, {site_url}, {date}. End the body with a short footer that contains a link whose href is exactly {unsubscribe_link}.
 
@@ -102,7 +110,7 @@ PROMPT;
         return $prompt;
     }
 
-    private static function userPrompt(string $brief, string $tone, string $language, string $subject, string $body): string
+    private static function userPrompt(string $brief, string $tone, string $language, string $subject, string $body, bool $mjml): string
     {
         $parts = ['Request: ' . trim($brief)];
 
@@ -116,7 +124,7 @@ PROMPT;
 
         if (trim(strip_tags($body)) !== '') {
             $parts[] = "This is the current draft. Revise it according to the request instead of starting over.\nSubject: "
-                . trim($subject) . "\nBody HTML:\n" . $body;
+                . trim($subject) . "\nBody " . ($mjml ? 'MJML' : 'HTML') . ":\n" . $body;
         }
 
         return implode("\n\n", $parts);

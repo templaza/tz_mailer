@@ -9,7 +9,7 @@
     <authorUrl>https://www.templaza.com</authorUrl>
     <packager>TemPlaza</packager>
     <packagerurl>https://www.templaza.com</packagerurl>
-    <version>1.0.1</version>
+    <version>1.1.0</version>
     <description>TZ Mailer: newsletter component, subscription module and CLI command for Joomla 5 and 6.</description>
     <blockChildUninstall>true</blockChildUninstall>
     <scriptfile>pkg_script.php</scriptfile>
