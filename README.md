@@ -28,7 +28,7 @@ It sends email campaigns to Joomla users and to visitors who subscribe through a
 
 1. Build the package: `./build.sh` (needs `zip`). It creates `dist/pkg_tz_mailer_<version>.zip`.
 2. In Joomla, go to **System → Install → Extensions** and upload that zip, or run
-   `php cli/joomla.php extension:install --path=/path/to/pkg_tz_mailer_1.0.0.zip`.
+   `php cli/joomla.php extension:install --path=/path/to/pkg_tz_mailer_1.0.1.zip`.
 3. Open **Components → TZ Mailer → Options** to check the sending settings and, if you want AI writing, choose a provider and enter its API key.
 4. Publish the **TZ Mailer - Newsletter Subscribe** module in a template position if visitors should be able to subscribe.
 
