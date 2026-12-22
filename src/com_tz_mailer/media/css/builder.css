@@ -1,0 +1,264 @@
+/* Drag and drop email builder of com_tz_mailer */
+.tzb {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 12rem);
+  min-height: 640px;
+  border: 1px solid var(--border-color, #cdd3dc);
+  border-radius: .25rem;
+  background: var(--body-bg, #fff);
+  color: var(--body-color, #212529);
+  overflow: hidden;
+}
+
+.tzb [hidden] {
+  display: none !important;
+}
+
+.tzb-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  height: 100vh;
+  border: 0;
+  border-radius: 0;
+}
+
+.tzb-noscroll {
+  overflow: hidden;
+}
+
+.tzb-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .5rem .75rem;
+  border-bottom: 1px solid var(--border-color, #cdd3dc);
+}
+
+.tzb-bar [aria-pressed="true"] {
+  background: var(--template-bg-dark-60, #495057);
+  color: #fff;
+}
+
+.tzb-main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 230px minmax(0, 1fr) 290px;
+  min-height: 0;
+}
+
+.tzb-blocks,
+.tzb-side {
+  overflow-y: auto;
+}
+
+.tzb-blocks {
+  border-inline-end: 1px solid var(--border-color, #cdd3dc);
+}
+
+.tzb-side {
+  border-inline-start: 1px solid var(--border-color, #cdd3dc);
+}
+
+/* GrapesJS: follow the Joomla admin colours instead of the dark default */
+.tzb .gjs-one-bg {
+  background-color: var(--body-bg, #fff);
+}
+
+.tzb .gjs-two-color,
+.tzb .gjs-one-color-h:hover {
+  color: var(--body-color, #212529);
+}
+
+.tzb .gjs-four-color,
+.tzb .gjs-four-color-h:hover {
+  color: #2563eb;
+}
+
+.tzb .gjs-editor {
+  font-family: inherit;
+  font-size: .8125rem;
+}
+
+.tzb .gjs-cv-canvas {
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: #dfe3ea;
+}
+
+.tzb .gjs-block-category .gjs-title,
+.tzb .gjs-sm-sector-title {
+  padding: .6rem .75rem;
+  border-bottom: 0;
+  background: transparent;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.tzb .gjs-blocks-c {
+  gap: .5rem;
+  padding: 0 .75rem .75rem;
+}
+
+.tzb .gjs-block {
+  width: calc(50% - .25rem);
+  min-height: 0;
+  margin: 0;
+  padding: .4rem;
+  border: 1px solid var(--border-color, #cdd3dc);
+  border-radius: .25rem;
+  box-shadow: none;
+  color: inherit;
+  font-size: .75rem;
+  line-height: 1.25;
+}
+
+.tzb .gjs-block:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.tzb .gjs-block__media {
+  margin-bottom: .25rem;
+}
+
+.tzb .gjs-field {
+  border: 1px solid var(--border-color, #cdd3dc);
+  background: var(--body-bg, #fff);
+  color: inherit;
+}
+
+.tzb .gjs-field input,
+.tzb .gjs-field select,
+.tzb .gjs-input-unit {
+  color: inherit;
+}
+
+.tzb .gjs-field select option {
+  background: var(--body-bg, #fff);
+  color: var(--body-color, #212529);
+}
+
+.tzb .gjs-radio-item input:checked + .gjs-radio-item-label {
+  background: #2563eb;
+  color: #fff;
+}
+
+.tzb .gjs-sm-sector,
+.tzb .gjs-trt-traits {
+  color: inherit;
+  font-weight: 400;
+}
+
+.tzb .gjs-label-wrp,
+.tzb .gjs-trt-trait {
+  color: inherit;
+  font-size: .8125rem;
+  font-weight: 400;
+}
+
+.tzb .gjs-label-wrp {
+  width: 45%;
+  min-width: 45%;
+}
+
+.tzb .gjs-label {
+  overflow: visible;
+  white-space: normal;
+}
+
+.tzb .gjs-btn-prim {
+  background: #2563eb;
+  color: #fff;
+}
+
+.tzb-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  background: var(--body-bg, #fff);
+  border-bottom: 1px solid var(--border-color, #cdd3dc);
+}
+
+.tzb-tabs button {
+  flex: 1;
+  padding: .65rem .5rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: inherit;
+}
+
+.tzb-tabs [aria-pressed="true"] {
+  border-color: #2563eb;
+  font-weight: 600;
+}
+
+.tzb-settings,
+.tzb-hint,
+.tzb-name {
+  display: block;
+  margin: 0;
+  padding: .75rem;
+}
+
+.tzb-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .75rem;
+}
+
+.tzb-field .form-select,
+.tzb-field .form-control {
+  width: 9.5rem;
+}
+
+.tzb-field input[type="color"] {
+  width: 3rem;
+  height: 2rem;
+  padding: 2px;
+  border: 1px solid var(--border-color, #cdd3dc);
+  border-radius: .25rem;
+  background: none;
+}
+
+.tzb-note {
+  font-size: .8125rem;
+  opacity: .8;
+}
+
+.tzb-preview {
+  width: min(900px, 94vw);
+  height: 90vh;
+  padding: 0;
+  border: 0;
+  border-radius: .25rem;
+  background: var(--body-bg, #fff);
+  color: var(--body-color, #212529);
+}
+
+.tzb-preview[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.tzb-preview iframe {
+  flex: 1;
+  width: 100%;
+  margin: 0 auto;
+  border: 0;
+  background: #fff;
+}
+
+@media (max-width: 1100px) {
+  .tzb-main {
+    grid-template-columns: 170px minmax(0, 1fr) 240px;
+  }
+}

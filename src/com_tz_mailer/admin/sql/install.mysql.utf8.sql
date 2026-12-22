@@ -3,6 +3,8 @@ CREATE TABLE IF NOT EXISTS `#__tz_mailer_templates` (
   `title` varchar(255) NOT NULL DEFAULT '',
   `subject` varchar(255) NOT NULL DEFAULT '',
   `body` mediumtext NOT NULL,
+  `editor` varchar(20) NOT NULL DEFAULT 'html' COMMENT 'builder or html',
+  `design` mediumtext NULL COMMENT 'source of the drag and drop builder (JSON)',
   `state` tinyint NOT NULL DEFAULT 1,
   `created` datetime NOT NULL,
   `created_by` int unsigned NOT NULL DEFAULT 0,

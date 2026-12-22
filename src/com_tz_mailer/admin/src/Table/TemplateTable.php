@@ -37,7 +37,12 @@ class TemplateTable extends Table
             return false;
         }
 
-        $this->body = (string) $this->body;
+        $this->body   = (string) $this->body;
+        $this->editor = $this->editor === 'builder' ? 'builder' : 'html';
+
+        if ($this->editor === 'html') {
+            $this->design = null;
+        }
 
         return parent::check();
     }

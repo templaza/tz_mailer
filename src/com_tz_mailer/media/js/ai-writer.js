@@ -9,6 +9,10 @@
   'use strict';
 
   const getEditor = (id) => {
+    if (window.TzMailerBuilder && window.TzMailerBuilder.isActive()) {
+      return window.TzMailerBuilder;
+    }
+
     if (window.JoomlaEditor && typeof window.JoomlaEditor.get === 'function') {
       const editor = window.JoomlaEditor.get(id);
       if (editor) {
@@ -67,6 +71,7 @@
       const data = new FormData();
       data.append(options.token, '1');
       data.append('prompt', prompt);
+      data.append('body_format', editor === window.TzMailerBuilder ? 'mjml' : 'html');
       data.append('tone', document.getElementById('tzmailer-ai-tone').value);
       data.append('language', document.getElementById('tzmailer-ai-language').value);
 

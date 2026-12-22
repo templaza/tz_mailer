@@ -49,7 +49,8 @@ class AiController extends BaseController
                 $this->input->post->getString('tone', ''),
                 $this->input->post->getString('language', ''),
                 $this->input->post->getString('subject', ''),
-                $this->input->post->get('body', '', 'raw')
+                $this->input->post->get('body', '', 'raw'),
+                $this->input->post->getCmd('body_format', 'html') === 'mjml'
             );
 
             $output = (string) new JsonResponse($result);
